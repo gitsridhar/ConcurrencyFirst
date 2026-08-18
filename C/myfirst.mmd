@@ -1,0 +1,18 @@
+---
+references:
+  - "File: /C/myfirst.c"
+generationTime: 2026-08-18T14:28:18.236Z
+---
+flowchart TD
+    A("Program Start") --> B["main()"]
+    B --> C["Declare pthread_t thread1"]
+    C --> D["pthread_create(&thread1, NULL, foo, NULL)"]
+    D --> E["pthread_join(thread1, NULL)"]
+    E --> F["return 0"]
+    F --> G("Program Exit")
+
+    D -.-> H[["foo(void *arg)"]]
+    H --> I["(void)arg"]
+    I --> J["printf(Thread Execution Done)"]
+    J --> K["return NULL"]
+    K -.-> E
