@@ -1,0 +1,18 @@
+---
+references:
+  - "File: /C++/myfirst.cpp"
+generationTime: 2026-08-18T15:24:41.776Z
+---
+block-beta
+  columns 2
+  Main["main()"]
+  Counting["Counting class"]
+  Thread["std::thread"]
+  Worker["Lambda worker"]
+  Console["std::cout"]
+
+  Main --> Counting
+  Main --> Thread
+  Thread --> Worker
+  Worker --> Counting
+  Main --> Console

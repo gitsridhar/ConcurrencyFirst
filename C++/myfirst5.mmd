@@ -1,0 +1,50 @@
+---
+references:
+  - "File: /C++/myfirst.cpp"
+generationTime: 2026-08-18T15:02:03.000Z
+---
+sequenceDiagram
+    participant Main as main()
+    participant Count as Counting c
+    participant Console as std::cout
+    participant Thread as std::thread t
+    participant Worker as Lambda Worker
+
+    %% Object setup
+    Main->>Count: Counting()
+    activate Count
+    Count-->>Main: count = 0
+
+    %% Initial output
+    Main->>Count: getCount()
+    Count-->>Main: 0
+    Main->>Console: print "Hello, World! 0"
+
+    %% Thread creation
+    Main->>Thread: construct with lambda [&c]
+    activate Thread
+    Thread->>Worker: start lambda execution
+    activate Worker
+
+    %% Concurrent phase: main waits while worker increments
+    par Main thread flow
+        Main->>Thread: join() (block until worker completes)
+    and Worker thread flow
+        loop for i = 0 to 999
+            Worker->>Count: operator() -> increment()
+            Count-->>Worker: count updated
+        end
+        Worker-->>Thread: lambda complete
+    end
+
+    deactivate Worker
+    Thread-->>Main: join() returns
+    deactivate Thread
+
+    %% Final output
+    Main->>Count: getCount()
+    Count-->>Main: 1000
+    Main->>Console: print "Hello, World! 1000"
+
+    Note over Count: Shared mutable state; increments are unsynchronized in this code
+    deactivate Count

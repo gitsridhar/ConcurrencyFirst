@@ -1,0 +1,26 @@
+---
+references:
+  - "File: /C++/myfirst.cpp"
+generationTime: 2026-08-18T15:01:15.510Z
+---
+classDiagram
+    class Counting {
+        -int count
+        +Counting() void
+        +increment() void
+        +getCount() int
+        +operator()() void
+    }
+
+    class MainFunction {
+        +main() int
+    }
+
+    class Thread {
+        +Thread(task) void
+        +join() void
+    }
+
+    MainFunction "1" --* "1" Counting : creates
+    MainFunction "1" --* "1" Thread : starts
+    Thread --> Counting : invokes operator() via lambda

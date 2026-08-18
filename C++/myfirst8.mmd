@@ -1,0 +1,26 @@
+---
+references:
+  - "File: /C++/myfirst.cpp"
+generationTime: 2026-08-18T15:23:01.016Z
+---
+architecture-beta
+    group app(cloud)[Application Layer]
+    group runtime(cloud)[Runtime Layer]
+    group domain(cloud)[Domain Layer]
+    group io(cloud)[Interface Layer]
+
+    service main_function(server)[Main Function] in app
+    service thread_runtime(server)[Thread Runtime] in runtime
+    service worker_thread(server)[Worker Thread] in runtime
+    service counting_class(server)[Counting Class] in domain
+    service counter_state(database)[Counter State] in domain
+    service console_output(internet)[Console Output] in io
+
+    main_function{group}:R --> L:thread_runtime{group}
+    thread_runtime:L --> R:worker_thread
+    main_function{group}:R --> L:counting_class{group}
+    worker_thread{group}:R --> L:counting_class{group}
+    counting_class:R --> L:counter_state
+    main_function{group}:R --> L:console_output{group}
+
+    align column main_function worker_thread

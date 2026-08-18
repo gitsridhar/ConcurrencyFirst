@@ -1,0 +1,388 @@
+---
+query: generate
+references:
+  - "File: /.github/instructions/mermaid.instructions.md"
+  - "File: /.github/copilot-instructions.md"
+  - |+
+    Reference: <instructions>
+    Here is a list of instruction files that contain rules for working with this codebase.
+    These files are important for understanding the codebase structure, conventions, and best practices.
+    When an instruction file applies to your task (based on its description or applyTo pattern), follow the rules specified in it.
+    If the file content is not already included in the context, use the #tool:read/readFile tool to read it before proceeding. Use the exact value from the <file> element as-is with the tool; do not add or remove prefixes or otherwise modify it.
+    Only load instruction files when they are relevant to the current task. Do not eagerly load all instructions upfront.
+    When modifying or creating files, check for instructions whose applyTo pattern matches the file path and follow them.
+    <instruction>
+    <file>/Users/sridharvenkat/Documents/git/ConcurrencyFirst/.github/instructions/mermaid.instructions.md</file>
+    <applyTo>**</applyTo>
+    </instruction>
+    </instructions>
+
+
+    <skills>
+    Here is a list of skills that contain domain specific knowledge on a variety of topics.
+    Each skill comes with a description of the topic and a file path that contains the detailed instructions.
+    When a user asks you to perform a task that falls within the domain of a skill, use the #tool:read/readFile tool to acquire the full instructions from the file URI.
+    <skill>
+    <name>project-setup-info-local</name>
+    <description>Comprehensive setup steps to help the user create complete project structures in a VS Code workspace; this tool is designed for full project initialization and scaffolding, not for creating individual files. When to use this tool: user wants to create a new complete project from scratch; setting up entire project frameworks (TypeScript projects, React apps, Node.js servers, etc.); initializing Model Context Protocol (MCP) servers with full structure; creating VS Code extensions with proper scaffolding; setting up Next.js, Vite, or other framework-based projects; user asks for "new project", "create a workspace", "set up a [framework] project"; need to establish a complete development environment with dependencies, config files, and folder structure. When NOT to use this tool: creating single files or small code snippets; adding individual files to existing projects; making modifications to existing codebases; user asks to "create a file" or "add a component"; simple code examples or demonstrations; debugging </description>
+    <file>/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/copilot/assets/prompts/skills/project-setup-info-local/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>get-search-view-results</name>
+    <description>Get the current search results from the Search view in VS Code</description>
+    <file>/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/copilot/assets/prompts/skills/get-search-view-results/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>agent-customization</name>
+    <description>**WORKFLOW SKILL** — Create, update, review, fix, or debug VS Code agent customization files (.instructions.md, .prompt.md, .agent.md, SKILL.md, copilot-instructions.md, AGENTS.md). USE FOR: saving coding preferences; troubleshooting why instructions/skills/agents are ignored or not invoked; configuring applyTo patterns; defining tool restrictions; creating custom agent modes or specialized workflows; packaging domain knowledge; fixing YAML frontmatter syntax. DO NOT USE FOR: general coding questions (use default agent); runtime debugging or error diagnosis; MCP server configuration (use MCP docs directly); VS Code extension development. INVOKES: file system tools (read/write customization files), ask-questions tool (interview user for requirements), subagents for codebase exploration. FOR SINGLE OPERATIONS: For quick YAML frontmatter fixes or creating a single file from a known pattern, edit the file directly — no skill needed.</description>
+    <file>/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/copilot/assets/prompts/skills/agent-customization/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>chronicle</name>
+    <description>Analyze Copilot session history for standup reports, usage tips, session search, and session reindexing. Use when the user asks for a standup, daily summary, usage tips, workflow recommendations, wants to search or find past sessions by keyword/file/PR, wants to reindex their session store, or asks about deleting session data.</description>
+    <file>/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/copilot/assets/prompts/skills/chronicle/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>python-fact-grounded-coding</name>
+    <description>Use when the user explicitly asks for the Python fact-grounded coding skill, or when a Python coding, debugging, explanation, or bug-fix task should be grounded in verified Pylance facts, runtime values, diagnostics, selected interpreter state, tests, or debugger evidence before changing code or reporting a conclusion.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/ms-python.vscode-pylance-2026.3.1/skills/python-fact-grounded-coding/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>pylance-docs</name>
+    <description>Use when the user explicitly asks for the Pylance docs skill, or when an answer depends on current official Pylance documentation for settings, diagnostics, configuration, troubleshooting, feature behavior, or supported workflows.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/ms-python.vscode-pylance-2026.3.1/skills/pylance-docs/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>pylance-refactoring</name>
+    <description>Use when the user explicitly asks for the Pylance refactoring skill, or when they want named automated Python refactorings applied to one file, many files, a workspace, a folder subset, or a composed cleanup workflow such as workspace-wide unused-import cleanup, wildcard-import conversion followed by unused-import cleanup, inferred type annotations, or Pylance fix-all.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/ms-python.vscode-pylance-2026.3.1/skills/pylance-refactoring/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>pylance-python-profiling</name>
+    <description>Use when the user wants to profile Python code with Pylance: capture CPU time (Tachyon), trace calls (sys.monitoring), or memory (Memray); profile a whole run or a specific region between two source locations; add sub-region markers; and explore the resulting profile (hot functions, call trees, time slices). Also use for the 3.15+ interpreter requirement and related error guidance.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/ms-python.vscode-pylance-2026.3.1/skills/pylance-python-profiling/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>analyze-prompt</name>
+    <description>Runs Chat Customizations Evaluations analysis for the active customization file and summarizes the findings from the Problems panel.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/ms-vscode.vscode-chat-customizations-evaluations-1.0.8/skills/analyze-prompt/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>fix-customization-evaluation-diagnostics</name>
+    <description>Fixes diagnostics reported by the Chat Customizations Evaluations extension on the active prompt file. Reads the current diagnostics from the editor and applies suggested improvements.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/ms-vscode.vscode-chat-customizations-evaluations-1.0.8/skills/fix-customization-evaluation-diagnostics/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>typescript-dependencies-upgrade</name>
+    <description>Upgrade a TypeScript project's npm dependencies to their latest versions and resolve breaking changes. Use this when asked to upgrade, update, or modernize npm packages in a TypeScript project — whether upgrading all packages or specific ones the user names — except when the user is upgrading the typescript package itself (use typescript-compiler-upgrade instead).</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/node_modules/@microsoft/jsts-upgrade-assistant/skills/typescript-dependencies-upgrade/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>typescript-compiler-upgrade</name>
+    <description>Upgrade the typescript npm package (the TypeScript compiler) to a newer version through incremental major-version migrations. Use this when asked to upgrade, update, or migrate typescript itself — especially to TypeScript 7 or @typescript/native-preview. Do NOT use this for upgrading other npm packages (use typescript-dependencies-upgrade instead).</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/node_modules/@microsoft/jsts-upgrade-assistant/skills/typescript-compiler-upgrade/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>create-eval-plan</name>
+    <description>Author or refresh `.tsupgrader/runtime-validation/eval-plan.json` — the file `typescript_validate_runtime` later replays. Produces or updates the plan and stops; does not invoke validation or interpret results.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/node_modules/@microsoft/jsts-upgrade-assistant/skills/create-eval-plan/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>modernization-integration-tests</name>
+    <description>Run multi-layer integration tests for modernized Java applications. Supports 4 layers -
+    Layer 1 (TestContainers), Layer 2 (Smoke Tests), Layer 3 (Azure Integration),
+    Layer 4 (Behavioral Comparison). Java projects only - skip if source code is not Java.
+    Triggers: "generate integration tests", "add integration tests", "create Layer 1 tests", "create Layer 2 tests"
+    NOT for: unit tests, performance tests, load tests.
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/modernization-integration-tests/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>list-plans</name>
+    <description>Discovers valid migration plans in the workspace and returns the selected plan path.
+    A valid plan is a subdirectory of .github/modernize/ that contains plan.md AND tasks.json (tasks.json may be in the plan folder or in a .metadata subfolder).
+    Handles 0, 1, or multiple plans and prompts the user when a choice is needed.
+    Triggers: "list plans", "find plans", "select plan", "list-and-select-plan", "discover plans".
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/list-plans/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>assessment</name>
+    <description>Run application assessment for a single repository</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/assessment/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>create-modernization-plan</name>
+    <description>Create a modernization plan to migrate the project to Azure</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/create-modernization-plan/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>analyzing-architecture</name>
+    <description>Architect analysis for rewrite/migration: produces structured architecture artifacts plus global prose research views (project-structure, tech-stack, data-model) for planning, implementation, feature-inventory, and gates. This is the single architect task.
+    Triggers: "analyze architecture", "analyze existing application", "analyze the codebase", "codebase architecture analysis", "analyze for migration", "prepare migration analysis", "produce migration artifacts", "analyze before rewrite".
+    NOT for: greenfield projects, pure syntax/version migrations (Python2→3, Java 8→17 — no paradigm shift), runtime validation (use runtime-validation), infrastructure/deployment analysis (use analyzing-operations), feature inventory/spec writing (use feature-inventory).
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/analyzing-architecture/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>appmod-hooks</name>
+    <description>Lifecycle hooks for the modernize-rearchitecture coordinator. Defines hook points, registered actions, and execution rules.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/appmod-hooks/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>building-java-knowledge-graph</name>
+    <description>Analyzes JVM projects (Java/Kotlin/Scala/Groovy) and generates knowledge graphs with tree-sitter parsing. Requires Python 3 on the host and a JVM project with Maven/Gradle/Ant/Ivy build files. Skips gracefully if either prerequisite is missing. Triggers when asked to "build knowledge graph", "analyze project structure", "parse Java codebase", or "generate dependency graph".</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/building-java-knowledge-graph/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>clarifying-scenarios</name>
+    <description>Evaluates whether a user's modernization/rewrite request provides enough scenario context to proceed (e.g., target component library, screenshots, design system for frontend; API contract policy, data migration strategy for backend). Produces a deterministic clarity score, asks the user for missing required fields via a structured form, and writes a canonical `clarification.md` artifact consumed by all downstream agents.
+    Triggers: "clarification gate", "scenario clarification", "elicit missing context", "evaluate prompt completeness", "ask user for screenshots / target library / design system".
+    NOT for: feature specification (use feature-inventory), planning (use creating-implementation-plan), implementation (use implementing-code), or resolving spec-time `[NEEDS CLARIFICATION]` markers (those remain owned by feature-inventory).
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/clarifying-scenarios/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>creating-implementation-plan</name>
+    <description>Creates an implementation plan AND task breakdown from a feature spec by consuming design artifacts. Produces plan.md with implementation steps, inline task list with full REQ traceability, and a Requirement Mapping table. This is the single skill for planning + decomposition.
+    Triggers: "create implementation plan", "plan for implementation", "assemble implementation plan", "generate plan from spec", "break down tasks", "generate tasks from plan", "create implementation tasks", "decompose the plan into work items".
+    NOT for: architecture analysis (use analyzing-architecture), implementation (use implementing-code), coordinator task decomposition.
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/creating-implementation-plan/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>cve-remediation</name>
+    <description>Scan dependency manifests against known CVEs and remediate by upgrading vulnerable
+    dependencies to patched versions, then rebuild and re-scan to confirm. Self-contained
+    scan→fix→verify loop for any project with a dependency manifest.
+
+    Use when: a cve-remediation task is dispatched; dependency set changed (version bump,
+    new framework); assessment flagged vulnerable or EOL dependencies; or user asked to
+    "fix CVEs", "patch vulnerabilities", or "dependency security".
+
+    Triggers: "cve", "remediate cve", "fix cves", "patch vulnerable dependencies",
+    "vulnerability scanning", "dependency security", "vulnerable dependencies",
+    "security advisories", "npm audit", "pnpm audit", "maven audit", "gradle audit",
+    "dependency scan", "vulnerability remediation".
+
+    NOT for: security audit of auth/input/secrets/OWASP code paths (use security-review).
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/cve-remediation/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>dag-generation</name>
+    <description>Generate task DAGs for modernization projects — select fragments from task catalog, produce initial DAG (Stage 1), and execute/validate DAG from plan artifacts (Stage 2).</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/dag-generation/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>feature-inventory</name>
+    <description>Catalogs existing features from a codebase (API endpoints, user flows, UI screens, observable behaviors) and generates structured feature specs with REQ-XXX IDs, user scenarios, and success criteria.
+    Triggers: "inventory features", "catalog existing functionality", "list what the app does", "extract requirements from code", "generate feature specs from research", "write a spec", "create feature specification", "define requirements".
+    NOT for: implementation planning (use creating-implementation-plan), implementation (use implementing-code).
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/feature-inventory/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>guidelines</name>
+    <description>Collection of framework-to-framework migration rules and transformation patterns (e.g., Struts→Spring MVC, JSP→Thymeleaf, EJB→Spring Boot).
+    Triggers: "check migration guidelines", "look up transformation rules", "find Struts-to-Spring patterns", "apply migration conventions", "conversion rules for X→Y".
+    Also consumed automatically by breaking-down-tasks and implementing-code during migration workflows.
+    NOT for: direct execution — other skills scan this directory.
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/guidelines/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>implementing-code</name>
+    <description>Executes a batch of implementation tasks with TDD workflow, source-anchored rewrite for behavioral fidelity, guideline-based code transformation, and full requirement tracing. Returns a structured batch report.
+    Triggers: "implement tasks", "execute the batch", "write code for these tasks", "implement with source anchoring", "run the implementation".
+    NOT for: task generation (use breaking-down-tasks), implementation planning (use creating-implementation-plan).
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/implementing-code/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>project-decomposition</name>
+    <description>Single-source codebase decomposition: scans a project scope, builds the module dependency graph, counts LOC by language, computes skip patterns (caller-supplied ∪ .gitignore ∪ baseline), and (when grouping is required) produces topology groupings with L3 quality validation. One skill owns ProjectProfile JSON, grouping protocols, and quality gates.
+    Triggers: "before generating a workflow plan", "before topology grouping", "project sizing", "LOC counting", "module grouping", "topology splitting rules", "topology consumer rules", "scale-aware splitting", "large codebase decomposition", "module dependency graph", "scope measurement".
+    NOT for: semantic architecture analysis, implementation planning, running tests/builds/linters.
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/project-decomposition/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>project-recon</name>
+    <description>Zero-dependency shell recon for any code repository — detect languages, count LOC, and report project scale. Pure POSIX find/wc or PowerShell, no Python or third-party tools required.
+    Triggers: "how big is this project", "what languages", "project sizing", "repo recon", "LOC count", "scope check".
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/project-recon/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>quality-gates</name>
+    <description>Runs quality gate validation at each workflow stage. Supports 4 gate types: spec-quality, spec-to-plan, plan-to-tasks, completeness. Produces gate pass/fail reports with actionable feedback.
+    Triggers: "run quality gate", "validate spec quality", "spec quality", "plan coverage", "check plan coverage", "validate plan to tasks", "check task traceability", "verify task completeness", "run completeness review", "review implementation", "check plan traceability", "check coverage", "completeness quality gate", "final sign-off", "feature parity sign-off", "completeness gate", "feature parity", "sign-off report", "verify all requirements".
+    Requires `type` parameter to select the gate.
+    NOT for: code review, implementation (use implementing-code), spec writing.
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/quality-gates/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>runtime-validation</name>
+    <description>Runtime validation for migrated applications — covers testing strategy (planning phase) 
+    and test execution (validation phase): startup verification, integration testing, 
+    and end-to-end flow validation.
+
+    Use when:
+    (1) designing test strategy during planning phase (teamlead reads Part 1)
+    (2) verifying a migrated app starts and runs correctly
+    (3) writing or executing integration / E2E tests (tester reads Part 2)
+    (4) choosing test tooling and environment setup
+    (5) producing structured test evidence and verdicts
+
+    Triggers: "runtime validation", "testing strategy", "test strategy", "test design", "verify the app", 
+    "integration test", "e2e test", "end-to-end test", "smoke test", 
+    "startup check", "write tests", "run tests", "test the migration",
+    "playwright", "testcontainers", "test strategy", "test plan",
+    "runtime gate", "testing phase", "validation phase"
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/runtime-validation/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>setting-up-constitution</name>
+    <description>Creates or updates the project constitution that defines migration principles, constraints, and conventions.
+    Triggers: "set up constitution", "define migration principles", "create project rules", "establish conventions", "establish migration constitution".
+    NOT for: implementation, implementation planning, task generation.
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/setting-up-constitution/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>sharing-learnings</name>
+    <description>How to record project learnings so that later-phase workers and future agent runs can consume them.</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/sharing-learnings/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>team-charters</name>
+    <description>Provides role charters (mission, ownership, core principles, quality bar) for a multi-agent coding team. Each charter defines the role's mission, ownership scope, core principle (boundary constraints), and quality bar. Most roles also include communication rules. Consumed by the coordinator during task decomposition to assign work to the correct role.
+    Triggers: "look up role charter", "what does the architect own", "check role boundaries", "find team roles", "which role handles X", "list agent charters", "role responsibilities".
+    NOT for: task decomposition (use breaking-down-tasks), implementation (use implementing-code), architecture analysis (use analyzing-architecture).
+    </description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/team-charters/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>architecture-diagram</name>
+    <description>Generate architecture diagram with component relationship details from project analysis</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/architecture-diagram/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>dependency-map</name>
+    <description>Generate dependency map diagram from project build files</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/dependency-map/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>api-service-contracts</name>
+    <description>Generate API and service communication contracts with sequence diagram</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/api-service-contracts/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>data-architecture</name>
+    <description>Generate data architecture and persistence layer documentation with data model diagram</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/data-architecture/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>configuration-inventory</name>
+    <description>Generate comprehensive configuration and externalized settings inventory</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/configuration-inventory/SKILL.md</file>
+    </skill>
+    <skill>
+    <name>business-workflows</name>
+    <description>Generate core business workflow documentation with sequence diagram</description>
+    <file>/Users/sridharvenkat/.vscode/extensions/vscjava.migrate-java-to-azure-1.22.0-darwin-arm64/skills/business-workflows/SKILL.md</file>
+    </skill>
+    </skills>
+
+
+    <agents>
+    Here is a list of agents that can be used when running a subagent.
+    Each agent has optionally a description with the agent's purpose and expertise. When asked to run a subagent, choose the most appropriate agent from this list.
+    Use the #tool:agent/runSubagent tool with the agent name to run the subagent.
+    <agent>
+    <name>modernize-azure-java</name>
+    <description>Modernize the Java application</description>
+    <argumentHint>Describe what to modernize (Java)</argumentHint>
+    </agent>
+    <agent>
+    <name>modernize-java-assessment</name>
+    <description>Assess codebases with evidence-based findings</description>
+    </agent>
+    <agent>
+    <name>modernize-azure-dotnet</name>
+    <description>Modernize the .NET application</description>
+    <argumentHint>Describe what to modernize (.NET)</argumentHint>
+    </agent>
+    <agent>
+    <name>modernize-java-upgrade</name>
+    <description>Upgrades Java projects to target versions (e.g., Java 25, Spring Boot 3.5) via incremental planning and execution.</description>
+    <argumentHint>Target versions (e.g., Java 25, Spring Boot 3.5) and project context.</argumentHint>
+    </agent>
+    <agent>
+    <name>modernize-java-security</name>
+    <description>Scan and fix CVE vulnerabilities in Java project dependencies.</description>
+    <argumentHint>Fix CVE vulnerabilities</argumentHint>
+    </agent>
+    <agent>
+    <name>modernize-deployment</name>
+    <description>Handles infrastructure and deployment modernization tasks: Dockerfile generation, Kubernetes/AKS/ACA configuration, Bicep/ARM IaC, and CI/CD pipeline setup</description>
+    <argumentHint>Describe the deployment scenario (Dockerfile generation, Kubernetes/AKS/ACA configuration, Bicep/Terraform IaC, CI/CD pipeline setup)</argumentHint>
+    </agent>
+    <agent>
+    <name>modernize</name>
+    <description>Use for all application modernization tasks: upgrade Java, upgrade Spring Boot, fix CVEs, fix vulnerabilities, patch dependencies, assess codebase, migrate to Azure, migrate Java to Azure, migrate .NET to Azure, modernize app, rearchitect application, execute migration plan, execute the plan, run the plan. Orchestrates assess → plan → execute workflow and routes to the right specialized agent automatically.</description>
+    </agent>
+    <agent>
+    <name>assessment-coordinator</name>
+    <description>Coordinates assessment phase using MCP tools</description>
+    </agent>
+    <agent>
+    <name>planning-coordinator</name>
+    <description>Generates plan.md and tasks.json from assessment results or direct task specifications</description>
+    </agent>
+    <agent>
+    <name>execution-coordinator</name>
+    <description>Coordinates execution phase using multi-agent orchestration</description>
+    </agent>
+    <agent>
+    <name>modernize-rearchitecture</name>
+    <description>This custom agent coordinates a multi-agent team to modernize and rearchitect a legacy application. It decomposes the project into analysis, design, and implementation phases, assigns tasks to specialized roles whose definitions live in the `team-charters` skill (charters are the single source of truth for the available role set), and manages execution flow based on task dependencies and quality gates.</description>
+    </agent>
+    <agent>
+    <name>modernize-rearchitecture-worker</name>
+    <description>This agent executes tasks related to modernizing or rearchitecting an existing codebase, following the coordinator's plan. It handles task execution, artifact creation, and communication with other agents.</description>
+    </agent>
+    <agent>
+    <name>modernize-java</name>
+    <description>Upgrades Java projects to target versions (e.g., Java 21, Spring Boot 3.2) via incremental planning and execution. Use this agent for all Java upgrade requests.</description>
+    <argumentHint>Target versions (e.g., Java 21, Spring Boot 3.2) and project context.</argumentHint>
+    </agent>
+    <agent>
+    <name>Explore</name>
+    <description>Fast read-only codebase exploration and Q&amp;A subagent. Prefer over manually chaining multiple search and file-reading operations to avoid cluttering the main conversation. Safe to call in parallel. Specify thoroughness: quick, medium, or thorough.</description>
+    <argumentHint>Describe WHAT you're looking for and desired thoroughness (quick/medium/thorough)</argumentHint>
+    </agent>
+    </agents>
+
+generationTime: 2026-08-18T15:00:32.559Z
+---
+flowchart TD
+    A["Start main()"] --> B["Create Counting c (count = 0)"]
+    B --> C["Print initial count"]
+    C --> D["Start thread t with lambda using c"]
+    D --> E["Join thread t"]
+    E --> F["Print final count"]
+    F --> G["Return 0"]
+
+    D -.-> H["Thread lambda"]
+    H --> I["i = 0"]
+    I --> J{"i < 1000"}
+    J -->|Yes| K["c.operator()"]
+    K --> L["increment(): ++count"]
+    L --> M["i++"]
+    M --> J
+    J -->|No| N["Thread exit"]
+    N -.-> E

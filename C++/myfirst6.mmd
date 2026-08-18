@@ -1,0 +1,35 @@
+---
+references:
+  - "File: /C++/myfirst.cpp"
+generationTime: 2026-08-18T15:21:41.673Z
+---
+stateDiagram-v2
+    [*] --> Idle
+
+    Idle --> Loading : start_request
+    Loading : entry / construct Counting c
+    Loading --> Active : data_received
+
+    state Active {
+        [*] --> Processing
+        Processing : entry / start thread t
+        Processing --> Processing : loop_tick [i < 1000] / c()
+        Processing --> Done : loop_complete [i >= 1000]
+        Done : exit / worker finished
+
+        --
+        [*] --> WaitingJoin
+        WaitingJoin : entry / t.join()
+        WaitingJoin --> Joined : thread_finished
+        Joined : exit / resume main
+    }
+
+    note right of Processing : Computing data
+
+    Active --> Complete : success
+    Active --> Error : failure
+    Complete : entry / print final count
+    Error : entry / handle failure
+
+    Error --> Idle : retry
+    Active --> [*] : end_process

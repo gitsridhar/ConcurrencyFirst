@@ -1,0 +1,34 @@
+---
+references:
+  - "File: /C++/myfirst.cpp"
+generationTime: 2026-08-18T15:23:38.046Z
+---
+mindmap
+  root((Application))
+    "Source File"
+      "C++/myfirst.cpp"
+    "Entry Point"
+      main["main()"]
+        "Create Counting c"
+        "Print initial count"
+        "Start std::thread with lambda"
+        join["join() thread"]
+        "Print final count"
+    "Core Class"
+      "Counting"
+        "State"
+          "private int count"
+        "Behavior"
+          countingInit["Counting() initializes count to 0"]
+          increment["increment() updates count"]
+          getCount["getCount() const returns count"]
+          operator["operator() calls increment()"]
+    "Concurrency Model"
+      "One worker thread"
+      "Lambda captures c by reference"
+      "Loop 1000 iterations"
+      iteration["Each iteration calls c()"]
+    "Output"
+      "Hello, World! with count values"
+    "Design Note"
+      "Shared mutable state without synchronization"
